@@ -1,0 +1,17 @@
+{
+  "name": "docker-cicd-demo",
+  "version": "1.0.0",
+  "description": "Small practice app for learning Docker and CI/CD",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

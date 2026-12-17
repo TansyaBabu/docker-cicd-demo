@@ -1,0 +1,35 @@
+name: CI
+
+# Run on every push to any branch
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
+  build:
+    name: Build Docker image
+    needs: test   # starts only if the test job passed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -t docker-cicd-demo:${{ github.sha }} .
+      - name: Start the container and check /health
+        run: |
+          docker run -d --name demo -p 3000:3000 docker-cicd-demo:${{ github.sha }}
+          curl --fail --silent --show-error --retry 10 --retry-delay 1 --retry-all-errors http://localhost:3000/health
+      - name: Show container logs if something failed
+        if: failure()
+        run: docker logs demo
