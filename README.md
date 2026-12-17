@@ -25,6 +25,10 @@ docker run -d --name demo -p 3000:3000 docker-cicd-demo
 
 Open http://localhost:3000/health in a browser.
 
+The app running in the container answers with `{"status":"ok"}`:
+
+![Browser showing status ok at localhost:3000/health](health-check.png)
+
 Stop and remove the container:
 
 ```bash
