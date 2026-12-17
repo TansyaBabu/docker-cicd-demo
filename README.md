@@ -58,3 +58,17 @@ The pipeline is in `.github/workflows/ci.yml` and runs on every push.
 2. **Build Docker image** builds the image, starts it and checks `/health`.
 
 The second job has `needs: test`. If a test fails, the job is skipped and no image is built.
+
+## Pipeline screenshots
+
+### Failed: a test is broken, so no image is built
+
+The `Run tests` job failed, so `Build Docker image` was skipped. [Open this run](https://github.com/TansyaBabu/docker-cicd-demo/actions/runs/49999288485)
+
+![Failed pipeline: Run tests failed and Build Docker image was skipped](failed-pipeline.png)
+
+### Passed: the test is fixed, so the image is built
+
+Both jobs passed. [Open this run](https://github.com/TansyaBabu/docker-cicd-demo/actions/runs/49999470219)
+
+![Passed pipeline: Run tests and Build Docker image both passed](passed-pipeline.png)
