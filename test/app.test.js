@@ -24,7 +24,7 @@ test('GET /health returns 200 and status ok', async () => {
 test('GET /tax returns 5% tax for a valid amount', async () => {
   const res = await fetch(`${baseUrl}/tax?amount=1000`);
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { amount: 1000, tax: 99 });
+  assert.deepEqual(await res.json(), { amount: 1000, tax: 50 });
 });
 
 test('NEGATIVE: GET /tax rejects bad amounts with 400', async () => {
